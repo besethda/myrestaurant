@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
 
-export const useFetch = <T>(url:string) => {
+export const useFetch = <T>(url:string, body?:string) => {
   const [result, setResult] = useState<{ url:string, data?: T, error?: string}>()
 
   useEffect(()=> {
     let ignoreRequest = false
     const fetchContent = async () => {
       try {
-        const res = await fetch(url)
+        const res = await fetch(url, body ? {method: "POST", headers: {"Content-Type": "application/json"}, body } : undefined)
         if (!res.ok) throw new Error(`Request failed: ${res.status}`)
         const json = (await res.json() as T)
         if(!ignoreRequest){
@@ -21,6 +21,6 @@ export const useFetch = <T>(url:string) => {
     return ()=> {
       ignoreRequest = true
     }
-  }, [url])
+  }, [url, body])
   return result
 }

@@ -1,8 +1,6 @@
 import { Hono } from "hono";
 const app = new Hono<{ Bindings: Env }>();
 
-app.get("/api/", (c) => c.json({ name: "Cloudflare" }));
-
 //Add a category
 app.post("/api/add-category", async (c)=> {
   const {name, icon} = await c.req.json<{name:string, icon:string}>()
@@ -55,8 +53,20 @@ app.get("/api/dishinfo/:id", async (c)=> {
   return c.json({dish})
 })
 
-app.get("/api/dishcost/", async (c)=> {
-  const dishes = c.req.json
+app.post("/api/dishcost/", async (c)=> {
+  const dishes = await c.req.json<{dishId:number, quantity:number}[]>().catch(()=> null)
+  if(!Array.isArray(dishes) || dishes.length === 0) return c.json({error:"invalid dishes"}, 400)
+  const dishLength = dishes.map(()=> "?").join(",")
+  const { results } = await c.env.DB.prepare(`SELECT id, price FROM dishes WHERE in_stock = 1 AND id IN (${dishLength})`)
+                        .bind(...dishes.map(i=>i.dishId))
+                        .all<{id: number, price:number}>()
+  let total = 0
+  for (const dish of dishes) {
+    const match = results.find(j=> j.id === dish.dishId)
+    if (!match) return c.json({error: "a dish is out of stock"})
+    total += match.price * dish.quantity
+  }
+  return c.json({total})
 })
 
 app.get("/api/categories/:id/dishes", async (c)=> {
