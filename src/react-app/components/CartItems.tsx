@@ -12,7 +12,7 @@ const CartItems = ({id, quantity}:{id:number, quantity:number}) => {
 
   return (
     <div className="flex relative group overflow-y-hidden text-white justify-between border-b text-lg border-blue-200/20 py-1 font-semibold">
-      <h3 className={`relative group-hover:-translate-y-7 duration-200`}>{dishName}</h3>
+      <h3 className={`relative group-hover:-translate-y-7 duration-200`}>{`${dishName} ${quantity > 1 ? "x" : ""}${quantity > 1 ? quantity: ""}`}</h3>
       <div onClick={()=> cart?.remove(id)} className="absolute translate-y-9 duration-200 px-2 group-hover:translate-y-1 cursor-pointer">
         <LuTrash2 size={20} color="white" />
       </div>

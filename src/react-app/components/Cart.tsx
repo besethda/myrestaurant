@@ -24,6 +24,9 @@ const SideCart = ({shown, setShown}: {shown:boolean, setShown: Dispatch<SetState
           <div className="text-white text-lg mt-2 font-semibold">Total Kostnad</div>
           <div className="text-white text-lg mt-2 font-semibold">{result?.data?.total / 100} -:kr</div>
           </div>}
+        {cart?.items && cart?.items.length > 0 && <div className="w-full mt-12 flex justify-center">
+            <button className="text-white text-xl rounded-xl px-6 py-2 button p-2 shadow-gray-800/30 relative hover:shadow-lg shadow-md active:shadow-none cursor-pointer">Check out</button>
+          </div>}
       </div>
     </div>
   )
