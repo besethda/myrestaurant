@@ -7,7 +7,7 @@ import { Link } from "react-router";
 
 const Footer = () => {
   return (
-    <footer className="flex px-4 py-6 items-center bg-linear-90 from-blue-100/20 to-gray-200/20 border top-3 border-t-blue-100/40 sticky shadow-lg shadow-gray-800 h-50 w-full">
+    <footer className="flex px-4 py-6 z-30 items-center bg-linear-45 to-[#4e5563] from-[#374050] border top-3 border-t-blue-100/40 sticky shadow-lg shadow-gray-800 h-50 w-full">
       <div className="px-7 flex h-full">
         <div className="flex min-w-80 flex-col justify-evenly h-full">
           <a href="" className="flex items-center text-white gap-3 px-4 py-2 hover:bg-white/10 rounded-xl">

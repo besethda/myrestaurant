@@ -13,7 +13,7 @@ const Popular = () => {
 			{result?.data?.results.map((e, i)=> <div key={`category-${i}`} className="flex flex-col py-2.5">
 				<Link to={`/category/${e.id}`} className="text-white py-5 text-3xl hover:underline">{e.name}</Link>
 				<div className="flex gap-5 py-2.5">
-					{dishResults?.data?.results.filter(f=>f.category_id === e.id).map((g, h)=><FoodItem key={`dish-${h}`} name={g.name} description={g.description ?? ""} cost={g.price}/>)}
+					{dishResults?.data?.results.filter(f=>f.category_id === e.id).map((g, h)=><FoodItem key={`dish-${h}`} id={g.id} name={g.name} description={g.description ?? ""} cost={g.price}/>)}
 				</div>
 			</div>)}
 		</div>

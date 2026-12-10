@@ -8,6 +8,7 @@ import Menu from "./pages/Cart.tsx";
 import CategoryItems from "./pages/CategoryItems.tsx";
 import Popular from "./pages/Popular.tsx";
 import OmOss from "./pages/Om-Oss.tsx";
+import { CartProvider } from "./context/CartContext.tsx";
 
 const router = createBrowserRouter([
 	{
@@ -25,6 +26,8 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById("root")!).render(
 	<StrictMode>
-		<RouterProvider router={router} />
+		<CartProvider>
+			<RouterProvider router={router} />
+		</CartProvider>
 	</StrictMode>,
 );

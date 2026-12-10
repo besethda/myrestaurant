@@ -48,6 +48,17 @@ app.get("/api/dish-count", async (c)=> {
   return c.json({number})
 })
 
+app.get("/api/dishinfo/:id", async (c)=> {
+  const dish = await c.env.DB.prepare("SELECT * FROM dishes WHERE id = ?")
+    .bind(Number(c.req.param("id")))
+    .first()
+  return c.json({dish})
+})
+
+app.get("/api/dishcost/", async (c)=> {
+  const dishes = c.req.json
+})
+
 app.get("/api/categories/:id/dishes", async (c)=> {
   const {results} = await c.env.DB.prepare("SELECT * FROM dishes WHERE category_id = ?")
     .bind(Number(c.req.param("id")))
