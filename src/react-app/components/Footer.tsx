@@ -3,12 +3,13 @@ import { IoCallSharp } from "react-icons/io5";
 import { IoMailOpenSharp } from "react-icons/io5";
 import { IoLogoFacebook } from "react-icons/io5";
 import { IoLogoInstagram } from "react-icons/io";
+import { Link } from "react-router";
 
 const Footer = () => {
   return (
-    <footer className="flex px-4 items-center bg-linear-90 from-blue-100/20 to-gray-200/20 border top-3 border-t-blue-100/40 sticky shadow-lg shadow-gray-800 h-50 w-full">
+    <footer className="flex px-4 py-6 items-center bg-linear-90 from-blue-100/20 to-gray-200/20 border top-3 border-t-blue-100/40 sticky shadow-lg shadow-gray-800 h-50 w-full">
       <div className="px-7 flex h-full">
-        <div className="flex min-w-80 flex-col justify-evenly h-full py-4">
+        <div className="flex min-w-80 flex-col justify-evenly h-full">
           <a href="" className="flex items-center text-white gap-3 px-4 py-2 hover:bg-white/10 rounded-xl">
             <IoCallSharp size={28} color="white"/>
             12309812
@@ -24,14 +25,14 @@ const Footer = () => {
         </div>
       </div>
       <div className="px-7 flex h-full">
-        <div className="flex flex-col justify-evenly h-full py-4 min-w-80">
-          <a href="" className="flex items-center text-white gap-3 px-4 py-2 font-semibold hover:bg-white/10 rounded-xl">About Us</a>
-          <a href="" className="flex items-center text-white gap-3 px-4 py-2 font-semibold hover:bg-white/10 rounded-xl">Menu</a>
+        <div className="flex flex-col justify-evenly h-full min-w-80">
+          <Link to="/om-oss" className="flex items-center text-white gap-3 px-4 py-2 font-semibold hover:bg-white/10 rounded-xl">Om Oss</Link>
+          <Link to="/" className="flex items-center text-white gap-3 px-4 py-2 font-semibold hover:bg-white/10 rounded-xl">Meny</Link>
           <a href="" className="flex items-center text-white gap-3 px-4 py-2 font-semibold hover:bg-white/10 rounded-xl">Privacy Policy</a>
         </div>
       </div>
       <div className="px-7 flex h-full">
-        <div className="flex flex-col justify-evenly h-full py-4 min-w-80">
+        <div className="flex flex-col justify-evenly h-full min-w-80">
           <a href="" className="flex items-center text-white gap-3 px-4 py-2 hover:bg-white/10 rounded-xl">
             <IoLogoFacebook size={28} color="white"/>
             @restaurant
@@ -43,6 +44,18 @@ const Footer = () => {
           <a href="" className="flex items-center text-white gap-3 px-4 py-2 hover:bg-white/10 rounded-xl">
           </a>
         </div>
+      </div>
+      <div className="flex px-7 flex-col text-white justify-evenly h-full min-w-80">
+        <h3 className="text-lg font-semibold">Öppetider</h3>
+        <p className="text-sm">Mon: stängt</p>
+        <p className="text-sm">Tis: 10:30- 14:30</p>
+        <p className="text-sm">Ons - Fre: 10:30- 20:00</p>
+        <p className="text-sm">Lör - Son: 13:00-20:00</p>
+      </div>
+      <div className="grow flex justify-end px-10">
+        <Link to="/">
+          <img src="/public/logo.png" alt="logo" className="w-30"/>
+        </Link>
       </div>
     </footer>
   )

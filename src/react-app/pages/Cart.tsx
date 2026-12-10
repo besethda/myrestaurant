@@ -1,7 +1,7 @@
 const Cart = () => {
   return (
-    <div className="">
-      <h1 className="p-6 text-white text-3xl">Cart</h1>
+    <div className="flex grow">
+      <h1 className="p-6 text-white text-3xl">Checkout</h1>
     </div>
   )
 }

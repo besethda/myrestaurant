@@ -1,20 +1,21 @@
-import FoodItem from "../assets/components/FoodItem";
+import { Link } from "react-router";
+import FoodItem from "../components/FoodItem";
+import { useFetch } from "../hooks/useFetch";
+import { CategoryType, DishType } from "../types";
 
 const Popular = () => {
+
+	const result = useFetch<{ results: CategoryType[] }>("/api/categories")
+	const dishResults = useFetch<{ results: DishType[] }>("/api/dishes")
+
 	return (
 		<div className="flex-1">
-			<div className="flex flex-col py-2.5">
-				<h2 className="text-white py-5 text-3xl">Popular Dishes</h2>
+			{result?.data?.results.map((e, i)=> <div key={`category-${i}`} className="flex flex-col py-2.5">
+				<Link to={`/category/${e.id}`} className="text-white py-5 text-3xl hover:underline">{e.name}</Link>
 				<div className="flex gap-5 py-2.5">
-					<FoodItem />
+					{dishResults?.data?.results.filter(f=>f.category_id === e.id).map((g, h)=><FoodItem key={`dish-${h}`} name={g.name} description={g.description ?? ""} cost={g.price}/>)}
 				</div>
-			</div>
-			<div className="flex flex-col py-2.5">
-				<h2 className="text-white py-5 text-3xl">Deals</h2>
-				<div className="flex gap-5 py-2.5">
-					<FoodItem />
-				</div>
-			</div>
+			</div>)}
 		</div>
 	);
 };

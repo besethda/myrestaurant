@@ -7,6 +7,7 @@ import Home from "./pages/Home.tsx";
 import Menu from "./pages/Cart.tsx";
 import CategoryItems from "./pages/CategoryItems.tsx";
 import Popular from "./pages/Popular.tsx";
+import OmOss from "./pages/Om-Oss.tsx";
 
 const router = createBrowserRouter([
 	{
@@ -14,9 +15,10 @@ const router = createBrowserRouter([
 		children: [
 			{ path: "/", element: <Home />, children: [
 				{index: true, element: <Popular/>},
-				{path: "category/:name", element: <CategoryItems/>}
+				{path: "category/:id", element: <CategoryItems/>}
 			] },
 			{ path: "/menu", element: <Menu /> },
+			{ path: "/om-oss", element: <OmOss />},
 		],
 	},
 ]);
