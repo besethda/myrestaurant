@@ -10,7 +10,7 @@ const Home = () => {
 	const { id = 90 } = useParams()
 
 	return (
-		<div className="p-8 flex-1 grow">
+		<div className="p-8 flex-1 mt-24 grow">
 			<title>Simons Restaurang</title>
 			<div className="flex flex-col py-2.5">
 				<h2 className="text-white py-5 text-3xl">Categories</h2>
