@@ -1,14 +1,32 @@
-import { Dispatch, SetStateAction } from "react"
+import { Dispatch, SetStateAction, useState } from "react"
 import { LuX } from "react-icons/lu";
 import { useCart } from "../context/CartContext";
 import CartItems from "./CartItems";
 import { useFetch } from "../hooks/useFetch";
+import { Link } from "react-router";
 
 
 const SideCart = ({shown, setShown}: {shown:boolean, setShown: Dispatch<SetStateAction<boolean>>}) => {
 
+  const [paying, setPaying] = useState(false)
   const cart = useCart()
-  const result = cart?.items && cart?.items.length > 0 && useFetch<{total:number}>("/api/dishcost/", JSON.stringify(cart?.items ?? []))
+  const result = useFetch<{ total: number }>("/api/dishcost/", JSON.stringify(cart?.items ?? []))
+  const checkout = async () => {
+    setPaying(true)
+    try {
+      const res= await fetch("/api/klarna/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json"},
+        body: JSON.stringify(cart?.items)
+      })
+      if (!res.ok) throw new Error()
+        const { redirect_url } = (await res.json()) as {redirect_url:string}
+        window.location.href = redirect_url
+    } catch {
+      setPaying(false)
+      console.log("error with payment")
+    }
+  }
 
   return (
     <div className={`h-full w-85 duration-200 shadow-2xl border-blue-200/40 border-l z-2 fixed top-24 ${shown ? "right-0" : "-right-85"} backdrop-blur-md bg-linear-180 from-gray-900/90 to-gray-400/50`}>
@@ -25,7 +43,7 @@ const SideCart = ({shown, setShown}: {shown:boolean, setShown: Dispatch<SetState
           <div className="text-white text-lg mt-2 font-semibold">{result?.data?.total / 100} -:kr</div>
           </div>}
         {cart?.items && cart?.items.length > 0 && <div className="w-full mt-12 flex justify-center">
-            <button className="text-white text-xl rounded-xl px-6 py-2 button p-2 shadow-gray-800/30 relative hover:shadow-lg shadow-md active:shadow-none cursor-pointer">Check out</button>
+            <button onClick={checkout} className="text-white text-xl rounded-xl px-6 py-2 button p-2 shadow-gray-800/30 relative hover:shadow-lg shadow-md active:shadow-none cursor-pointer">Check out</button>
           </div>}
       </div>
     </div>

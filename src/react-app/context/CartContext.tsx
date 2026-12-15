@@ -8,7 +8,8 @@ type CartItemType = {
 type Cart = {
   items:CartItemType[],
   add: (dishId:number)=>void,
-  remove: (dishId:number)=>void
+  remove: (dishId:number)=>void,
+  clear: ()=> void
 }
 
 const CartContext = createContext<Cart | null>(null)
@@ -30,7 +31,12 @@ export const CartProvider = ({children}: {children: ReactNode}) => {
     setItems(currentItem=> currentItem.filter(i=> i.dishId !== dishId))
   }
 
-  return <CartContext value={{items, add, remove}}>{children}</CartContext>
+  const clear = () => {
+    localStorage.setItem("cart", "[]")
+    setItems([])
+  }
+
+  return <CartContext value={{items, add, remove, clear}}>{children}</CartContext>
 }
 
 export const useCart = () => {

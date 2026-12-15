@@ -4,11 +4,11 @@ import { createBrowserRouter, RouterProvider } from "react-router";
 import "./index.css";
 import App from "./App.tsx";
 import Home from "./pages/Home.tsx";
-import Menu from "./pages/Cart.tsx";
 import CategoryItems from "./pages/CategoryItems.tsx";
 import Popular from "./pages/Popular.tsx";
 import OmOss from "./pages/Om-Oss.tsx";
 import { CartProvider } from "./context/CartContext.tsx";
+import Success from "./pages/Order.tsx";
 
 const router = createBrowserRouter([
 	{
@@ -18,8 +18,8 @@ const router = createBrowserRouter([
 				{index: true, element: <Popular/>},
 				{path: "category/:id", element: <CategoryItems/>}
 			] },
-			{ path: "/menu", element: <Menu /> },
 			{ path: "/om-oss", element: <OmOss />},
+			{ path: "/order/success", element: <Success />},
 		],
 	},
 ]);
