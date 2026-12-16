@@ -15,7 +15,7 @@ const Category = ({name="Alla Rätter", id, items, icon="GiForkKnifeSpoon", curr
   const itemCount = items ? items : result?.data?.number.items
 
   return (
-    <Link to={id ? `/category/${id}` : `/`} className={`colored hover:-translate-y-1 duration-140 hover:brightness-108 cursor-pointer ${currentCategory ? `aspect-6/4 w-83`: `aspect-4/5 w-50`} shadow-lg shadow-gray-950/50`}>
+    <Link to={id ? `/category/${id}` : `/`} className={`colored shrink-0 hover:-translate-y-1 duration-140 hover:brightness-108 cursor-pointer ${currentCategory ? `aspect-6/4 w-83`: `aspect-4/5 w-50`} shadow-lg shadow-gray-950/50`}>
       <img className="h-3/5 bg-amber-200 w-full rounded-t-lg"></img>
       <div className="relative p-3 h-2/5 rounded-b-lg flex flex-col-reverse inset-shadow-[0_5px_12px] inset-shadow-gray-900/40">
         <div className="-top-1/5 absolute glass bg-blue-950/40 rounded-[50%] p-1">

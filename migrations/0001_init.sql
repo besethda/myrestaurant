@@ -1,4 +1,3 @@
--- Migration number: 0001 	 2026-12-08T14:12:07.216Z
 CREATE TABLE categories (
   id INTEGER PRIMARY KEY,
   name TEXT NOT NULL UNIQUE,

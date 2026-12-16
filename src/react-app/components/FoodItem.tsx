@@ -7,7 +7,7 @@ const FoodItem = ({name="Pad Thai", cost=49, id, description="Handmade, with lim
   const cart  = useCart()
 
   return (
-    <div className="colored aspect-4/5 w-60 shadow-lg shadow-gray-950/50">
+    <div className="colored shrink-0 aspect-4/5 w-60 shadow-lg shadow-gray-950/50">
       <img className="h-4/7 bg-amber-200 w-full rounded-t-lg"></img>
       <div className="relative p-3 h-3/7 rounded-b-lg flex flex-col-reverse inset-shadow-[0_5px_12px] inset-shadow-gray-900/40">
         <div className="flex justify-between p-1 relative">

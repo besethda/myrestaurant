@@ -54,6 +54,7 @@ const VAT = 1200
 
 //Vefify the prices using the IDs, and get the total price of several dishes
 const verifyDishPrices = async(db:D1Database, dishes:{dishId:number, quantity:number}[]) => {
+  if (!dishes.every(d=> Number.isInteger(d.quantity) && d.quantity >= 1 && d.quantity <= 50)) return null
   const dishLength = dishes.map(()=> "?").join(",")
   const { results } = await db.prepare(`SELECT id, name, price FROM dishes WHERE in_stock = 1 AND id IN (${dishLength})`)
                         .bind(...dishes.map(i=>i.dishId))
@@ -76,7 +77,7 @@ const verifyDishPrices = async(db:D1Database, dishes:{dishId:number, quantity:nu
   return lines
 }
 
-//Get the total cost of an array of dishes, and quantities
+//Get the total cost of an aray of dishes, and quantities
 app.post("/api/dishcost/", async (c)=> {
   const dishes = await c.req.json<{dishId:number, quantity:number}[]>().catch(()=> null)
   if(!dishes) return c.json({ error: "No dishes" }, 400)
@@ -137,7 +138,7 @@ app.post("/api/klarna/checkout", async (c)=> {
           failure: `${origin}/order/failed`,
           error: `${origin}/order/failed`,
         },
-        options: { place_order_mode: "PLACE_ORDER" }
+        options: { place_order_mode: "CAPTURE_ORDER" }
     })
   })
   if (!hppRes.ok) {

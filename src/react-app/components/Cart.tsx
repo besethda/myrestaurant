@@ -12,6 +12,7 @@ const SideCart = ({shown, setShown}: {shown:boolean, setShown: Dispatch<SetState
   const cart = useCart()
   const result = useFetch<{ total: number }>("/api/dishcost/", JSON.stringify(cart?.items ?? []))
   const checkout = async () => {
+    if (cart?.items.some(i=> i.quantity < 1)) return
     setPaying(true)
     try {
       const res= await fetch("/api/klarna/checkout", {
@@ -29,7 +30,7 @@ const SideCart = ({shown, setShown}: {shown:boolean, setShown: Dispatch<SetState
   }
 
   return (
-    <div className={`h-full w-85 duration-200 shadow-2xl border-blue-200/40 border-l z-2 fixed top-24 ${shown ? "right-0" : "-right-85"} backdrop-blur-md bg-linear-180 from-gray-900/90 to-gray-400/50`}>
+    <div className={`w-full max-w-85 duration-200 shadow-2xl border-blue-200/40 border-l z-2 fixed top-24 bottom-0 right-0 ${shown ? "translate-x-0" : "translate-x-full"} backdrop-blur-md bg-linear-180 from-gray-900/90 to-gray-400/50`}>
       <div className="flex mt-4 px-3">
         <div onClick={()=>setShown(false)} className="hover:bg-blue-300/15 rounded-[50%] p-1 duration-100 cursor-pointer">
           <LuX size={28} color="white" />

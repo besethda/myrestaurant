@@ -12,7 +12,7 @@ const Header = ({setShown, shown}:{setShown:Dispatch<SetStateAction<boolean>>, s
   }
 
   return (
-    <header className="h-24 z-10 fixed flex w-full justify-between backdrop-blur-md px-10 items-center bg-linear-90 from-blue-100/20 to-gray-200/20 border top-0 border-b-blue-100/40 shadow-lg shadow-gray-800">
+    <header className="h-24 z-10 fixed flex w-full justify-between backdrop-blur-md px-4 md:px-10 items-center bg-linear-90 from-blue-100/20 to-gray-200/20 border top-0 border-b-blue-100/40 shadow-lg shadow-gray-800">
       <Link to={"/"} className="">
         <img src="/public/logo.png" alt="logo" className="w-19" />
       </Link>
