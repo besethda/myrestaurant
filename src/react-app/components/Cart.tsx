@@ -3,7 +3,6 @@ import { LuX } from "react-icons/lu";
 import { useCart } from "../context/CartContext";
 import CartItems from "./CartItems";
 import { useFetch } from "../hooks/useFetch";
-import { Link } from "react-router";
 
 
 const SideCart = ({shown, setShown}: {shown:boolean, setShown: Dispatch<SetStateAction<boolean>>}) => {
@@ -44,7 +43,7 @@ const SideCart = ({shown, setShown}: {shown:boolean, setShown: Dispatch<SetState
           <div className="text-white text-lg mt-2 font-semibold">{result?.data?.total / 100} -:kr</div>
           </div>}
         {cart?.items && cart?.items.length > 0 && <div className="w-full mt-12 flex justify-center">
-            <button onClick={checkout} className="text-white text-xl rounded-xl px-6 py-2 button p-2 shadow-gray-800/30 relative hover:shadow-lg shadow-md active:shadow-none cursor-pointer">Check out</button>
+            <button onClick={checkout} disabled={paying} className="disabled:opacity-50 text-white text-xl rounded-xl px-6 py-2 button p-2 shadow-gray-800/30 relative hover:shadow-lg shadow-md active:shadow-none cursor-pointer">Check out</button>
           </div>}
       </div>
     </div>
