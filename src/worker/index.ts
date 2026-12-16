@@ -1,19 +1,19 @@
 import { Hono } from "hono";
 const app = new Hono<{ Bindings: Env }>();
 
-//Add a category
-app.post("/api/add-category", async (c)=> {
-  const {name, icon} = await c.req.json<{name:string, icon:string}>()
-  await c.env.DB.prepare(`INSERT INTO categories (name, icon) VALUES (?,?)`).bind(name, icon).run()
-  return c.json({ok: true})
-})
+// //Add a category
+// app.post("/api/add-category", async (c)=> {
+//   const {name, icon} = await c.req.json<{name:string, icon:string}>()
+//   await c.env.DB.prepare(`INSERT INTO categories (name, icon) VALUES (?,?)`).bind(name, icon).run()
+//   return c.json({ok: true})
+// })
 
-//Add a dish 
-app.post("/api/add-dish", async (c)=> {
-  const {name, image_url, category_id, price} = await c.req.json<{name:string, image_url:string, category_id:number, price:number}>()
-  await c.env.DB.prepare(`INSERT INTO dishes (name, image_url, category_id, price) VALUES (?,?i) V, ?, ?)`).bind(name, image_url, category_id, price).run()
-  return c.json({ok: true})
-})
+// //Add a dish 
+// app.post("/api/add-dish", async (c)=> {
+//   const {name, image_url, category_id, price} = await c.req.json<{name:string, image_url:string, category_id:number, price:number}>()
+//   await c.env.DB.prepare(`INSERT INTO dishes (name, image_url, category_id, price) VALUES (?,?i) V, ?, ?)`).bind(name, image_url, category_id, price).run()
+//   return c.json({ok: true})
+// })
 
 //Get all the categories
 app.get("/api/categories", async (c)=> {
